@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffe6f0, #fff5cc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #ff4d6d;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    position: relative;
+    width: 320px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+/* YES */
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    padding: 18px 36px;
+    font-size: 1.3rem;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.4s ease;
+    z-index: 1;
+}
+
+/* NO */
+#noBtn {
+    background-color: white;
+    color: #ff4d6d;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    left: 50%;
+    top: 75%;
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.4s ease;
+}
+
+/* Shake */
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: translate(-50%, -50%) translateX(0) scale(var(--scale,1)); }
+    25% { transform: translate(-50%, -50%) translateX(-6px) scale(var(--scale,1)); }
+    50% { transform: translate(-50%, -50%) translateX(6px) scale(var(--scale,1)); }
+    75% { transform: translate(-50%, -50%) translateX(-6px) scale(var(--scale,1)); }
+    100% { transform: translate(-50%, -50%) translateX(0) scale(var(--scale,1)); }
+}
+
+/* Sticker */
+.sticker img {
+    width: 140px;
+    margin-top: 25px;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="Best Part   Daniel Caesar   H.E.R.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>
+        💌 To my Thoon Nay Chi Thar,<br>
+        would you be my Valentine?
+    </h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="playMusic(); goYes()">Yes 💖</button>
+        <button id="noBtn" onclick="playMusic(); clickNo()">No 😢</button>
+    </div>
+
+    <div class="sticker">
+        <video src="doc_2026-02-08_21-02-27.mp4">
+    </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let yesScale = 1;
+let noScale = 1;
+
+function playMusic() {
+    if (music.paused) music.play().catch(() => {});
+}
+
+const noTexts = [
+    "baby nww 😢",
+    "plss babyyy 🥺",
+    "You cannot be serious my love 😩",
+    "Whyyyy 😭",
+    "mha chk buu lr 😭",
+    "thelthel ka ll 🥹",
+    "Ngo mhr nww 😞",
+    "baby ka llll 😖",
+    "chk tl lyyyy 😢",
+    "baby chk soneeeee 😭",
+    "sate kout mhr nww 😣",
+    "😢😢😢"
+];
+
+function clickNo() {
+    // grow YES
+    yesScale += 0.15;
+    yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
+
+    // shrink NO (limit)
+    noScale = Math.max(0.4, noScale - 0.08);
+    noBtn.style.setProperty("--scale", noScale);
+    noBtn.style.transform = `translate(-50%, -50%) scale(${noScale})`;
+
+    // random text
+    noBtn.innerText = noTexts[Math.floor(Math.random() * noTexts.length)];
+
+    // shake
+    noBtn.classList.remove("shake");
+    void noBtn.offsetWidth;
+    noBtn.classList.add("shake");
+}
+
+/* Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 500);
+
+function goYes() {
+    window.location.href = "yes.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yay</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fff5cc, #ffe6f0);
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 20px;
+    max-width: 90vw;
+}
+
+/* Message */
+h1 {
+    font-size: 2rem;
+    color: #ff4d6d;
+    line-height: 1.5;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+/* Stickers */
+.stickers {
+    margin-top: 20px;
+}
+
+.stickers img {
+    width: 140px;
+    margin: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Falling hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* 📱 Mobile fixes */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.25rem;
+        line-height: 1.6;
+    }
+
+    .stickers img {
+        width: 105px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="Best Part   Daniel Caesar   H.E.R.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>
+        Yayyyy 💕<br><br>
+        I love you so so much, my love.<br>
+        a myrrr gyi chk tl chk sonee,<br><br>
+        I can’t find myself not thinking about you every day.<br>
+        I love you forever<br>
+        and i promise you that💖
+    </h1>
+
+    <div class="stickers">
+        <img src="https://media.tenor.com/6X6b0XzFZzUAAAAC/bubu-dudu-hug.gif" alt="hug">
+     <video src="doc_2026-02-08_21-02-27.mp4">
+        <img src="https://media.tenor.com/kjzYcH8yZxAAAAAC/bubu-dudu-kiss.gif" alt="kiss">
+    </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+/* play music on first tap */
+document.addEventListener("click", () => {
+    if (music.paused) music.play().catch(() => {});
+}, { once: true });
+
+/* hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
